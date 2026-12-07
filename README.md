@@ -26,20 +26,19 @@ El sistema modela lecturas de sensores ambientales y aplica reglas deterministas
 | `RegistroSensor` | Clase / Objeto | Referencia + campos | 7 atributos del sensor | Agrupa los datos de una lectura en una entidad única. |
 | `RegistroSensor[]` | Arreglo | Arreglo + `N` referencias | Tamaño fijo `N` | Almacena y recorre registros de forma finita. |
 
-## Flujo del Programa
+##Flujo del programa
 
-```mermaid
-flowchart TD
-    A([Inicio]) --> B[Crear lote de prueba RegistroSensor[]]
-    B --> C[Recorrer lote y validar cada registro]
-    C --> D[Imprimir resumen de válidos e inválidos]
-    D --> E[Solicitar cantidad para captura interactiva 0..50]
-    E --> F{¿cantidad > 0?}
-    F -- No --> G([Fin del programa])
-    F -- Sí --> H[Leer y validar entradas para cada posición del arreglo]
-    H --> I[Imprimir reporte del arreglo capturado]
-    I --> G
-```
+##flowchart TD
+    A([Inicio]) --> B[Crear lote de prueba RegistroSensor]
+    B --> C[Validar cada registro del lote]
+    C --> D[Imprimir resumen de validos e invalidos]
+    D --> E[Pedir cantidad para captura 0 a 50]
+    E --> F{cantidad mayor a 0}
+    F -->|No| G([Fin del programa])
+    F -->|Si| H[Capturar datos y llenar arreglo]
+    H --> I[Imprimir reporte final]
+    I --> G Flujo del Programa
+
 
 ## Descripción de los Pasos que Sigue el Programa
 
